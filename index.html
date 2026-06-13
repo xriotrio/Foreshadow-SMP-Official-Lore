@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Foreshadow SMP Wiki</title>
+
+
+<style>
+
+:root{
+--bg:#0d0d0d;
+--panel:#151515;
+--border:#333;
+--text:#eee;
+--muted:#aaa;
+--blue:#4da3ff;
+}
+
+
+*{
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+
+body{
+
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+
+}
+
+
+
+/* SIDEBAR */
+
+
+.sidebar{
+
+position:fixed;
+width:260px;
+height:100vh;
+background:#090909;
+border-right:1px solid var(--border);
+padding:25px;
+}
+
+
+.logo{
+
+font-size:24px;
+font-weight:bold;
+margin-bottom:30px;
+
+}
+
+
+.logo span{
+
+color:var(--blue);
+
+}
+
+
+.section{
+
+color:#777;
+font-size:13px;
+margin-top:25px;
+text-transform:uppercase;
+
+}
+
+
+
+.sidebar a{
+
+display:block;
+padding:10px;
+margin-top:5px;
+color:#ddd;
+text-decoration:none;
+cursor:pointer;
+border-radius:6px;
+
+}
+
+
+
+.sidebar a:hover{
+
+background:#1c1c1c;
+
+}
+
+
+
+
+/* MAIN */
+
+
+.main{
+
+margin-left:260px;
+padding:40px;
+
+}
+
+
+
+/* HERO */
+
+
+.hero{
+
+background:#111;
+border:1px solid var(--border);
+border-radius:12px;
+padding:35px;
+
+}
+
+
+.hero h1{
+
+font-size:45px;
+margin-top:0;
+
+}
+
+
+.subtitle{
+
+color:var(--muted);
+font-size:18px;
+
+}
+
+
+
+.stats{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+margin:30px 0;
+
+}
+
+
+
+.stat{
+
+background:var(--panel);
+border:1px solid var(--border);
+padding:20px;
+border-radius:10px;
+text-align:center;
+
+}
+
+
+.stat strong{
+
+display:block;
+font-size:25px;
+
+}
+
+
+
+.article{
+
+line-height:1.7;
+color:#ccc;
+
+}
+
+
+
+.feature{
+
+margin-top:25px;
+background:#101010;
+border-left:4px solid var(--blue);
+padding:20px;
+border-radius:8px;
+
+}
+
+
+
+
+
+/* CHARACTERS */
+
+
+.characters{
+
+margin-top:45px;
+
+}
+
+
+
+.tabs{
+
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+
+}
+
+
+button{
+
+background:#161616;
+color:white;
+border:1px solid var(--border);
+padding:12px 20px;
+border-radius:7px;
+cursor:pointer;
+
+}
+
+
+
+button.active,
+button:hover{
+
+background:var(--blue);
+color:black;
+
+}
+
+
+
+.profile{
+
+display:none;
+margin-top:25px;
+
+}
+
+
+.profile.active{
+
+display:block;
+
+}
+
+
+
+.profile-box{
+
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:12px;
+
+display:grid;
+grid-template-columns:230px 1fr;
+
+gap:25px;
+
+padding:25px;
+
+align-items:center;
+
+}
+
+
+
+.character-img{
+
+width:100%;
+height:280px;
+
+object-fit:cover;
+
+border-radius:10px;
+
+border:1px solid #444;
+
+}
+
+
+
+.role{
+
+color:var(--blue);
+font-style:italic;
+
+}
+
+
+
+li{
+
+margin:8px 0;
+
+}
+
+
+
+/* MOBILE */
+
+
+@media(max-width:800px){
+
+
+.sidebar{
+
+display:none;
+
+}
+
+
+.main{
+
+margin:0;
+padding:20px;
+
+}
+
+
+.hero h1{
+
+font-size:32px;
+
+}
+
+
+.profile-box{
+
+grid-template-columns:1fr;
+
+}
+
+
+}
+
+
+
+</style>
+  .profile-box {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:25px;
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:25px;
+    align-items:center;
+}
+
+
+.character-img {
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:8px;
+    border:1px solid #333;
+}
+
+
+@media(max-width:800px){
+
+.profile-box {
+    grid-template-columns:1fr;
+}
+
+.character-img {
+    height:300px;
+}
+
+}
+
+
+</head>
+
+
+
+<body>
+
+
+
+<aside class="sidebar">
+
+
+<div class="logo">
+⚔ <span>Foreshadow</span><br>
+SMP Wiki
+</div>
+
+
+<div class="section">
+Explore
+</div>
+
+<a>Main Page</a>
+<a>All Pages</a>
+<a>Recent Changes</a>
+
+
+
+<div class="section">
+Lore
+</div>
+
+<a>History</a>
+<a>Server Mechanics</a>
+<a>Maces</a>
+
+
+
+<div class="section">
+Characters
+</div>
+
+
+<a onclick="openTab('xriotrio')">xriotrio</a>
+
+<a onclick="openTab('proxy')">proxy</a>
+
+<a onclick="openTab('toxinz')">toxinz</a>
+
+<a onclick="openTab('remenent')">remenent</a>
+
+<a onclick="openTab('ninja')">ninja</a>
+
+
+</aside>
+
+
+
+
+
+
+<main class="main">
+
+
+<section class="hero">
+
+
+<h1>
+Foreshadow SMP Wiki
+</h1>
+
+
+<p class="subtitle">
+The encyclopedia of factions, history, and legendary players.
+</p>
+
+
+
+
+<div class="stats">
+
+
+<div class="stat">
+
+<strong>3</strong>
+Rare Maces
+
+</div>
+
+
+<div class="stat">
+
+<strong>Hardcore</strong>
+Mode
+
+</div>
+
+
+<div class="stat">
+
+<strong>1</strong>
+Destroyed World
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="article">
+
+
+<p>
+
+The Foreshadow SMP Wiki is a dedicated encyclopedia tracking the history and perspective-driven timelines of the server's major factions. Originally a peaceful community world, the server abruptly went dark for three months. Upon its return, every original build and structure was completely wiped, the world rules were locked permanently to Hardcore mode, and thousands of players flooded the terrain to fight for survival in a brutal new era.
+
+</p>
+
+
+</div>
+
+
+
+
+<div class="feature">
+
+
+<h2>
+The Hard Limit Rule
+</h2>
+
+
+<p>
+
+Only 3 craftable/obtainable Maces exist in the entire world. Every holder becomes a major threat and immediate target.
+
+</p>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+<section class="characters">
+
+
+<h2>
+Character Database
+</h2>
+
+
+<div class="tabs">
+
+<button class="active" onclick="openTab('xriotrio')">
+xriotrio
+</button>
+
+<button onclick="openTab('proxy')">
+proxy
+</button>
+
+<button onclick="openTab('toxinz')">
+toxinz
+</button>
+
+<button onclick="openTab('remenent')">
+remenent
+</button>
+
+<button onclick="openTab('ninja')">
+ninja
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div id="xriotrio" class="profile active">
+
+<div class="profile-box">
+
+<img class="character-img"
+src="blue-xriotrio.png">
+
+
+<div>
+
+<h2>xriotrio</h2>
+
+<div class="role">
+Elytra Mace & Wither Orbitals
+</div>
+
+<p>
+One of the main players on the server, known for a high-skill playstyle that controls the map from the sky. He uses an Elytra to dive-bomb into fights, using sudden momentum to land heavy Mace smash attacks that catch fully geared players off guard.
+</p>
+
+<ul>
+<li>Permanent rivalry with Ninja</li>
+<li>Sky-based combat specialist</li>
+<li>Previously secured one of the server's rare Maces</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+<div id="proxy" class="profile">
+
+<div class="profile-box">
+
+<img class="character-img"
+src="black-proxy.png">
+
+
+<div>
+
+<h2>PROXY</h2>
+
+<div class="role">
+Guerrilla Stalking 
+</div>
+
+<p>
+A calculated player who avoids predictable fights. Operating under the alias Venator, he specializes in psychological warfare, hidden supply drops, and manipulating enemy movement.
+</p>
+
+<ul>
+<li>Resource warfare expert</li>
+<li>Isolation strategy specialist</li>
+<li>Controls fights through preparation</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+  
+</div>
+
+
+
+
+
+
+
+<div id="toxinz" class="profile">
+
+<div class="profile-box">
+
+<img class="character-img"
+src="green-toxinz.png">
+
+
+<div>
+
+<h2>toxinz</h2>
+
+<div class="role">
+Defensive Survival & Counter-PVP
+</div>
+
+<p>
+The ultimate survivalist. toxinz specializes in armor fortification, shield management, spacing, and defeating aggressive players through defensive mastery.
+</p>
+
+<ul>
+<li>Defense specialist</li>
+<li>Counter-PVP expert</li>
+<li>Master of disengagement</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+  
+</div>
+
+
+
+
+
+
+
+<div id="remenent" class="profile">
+
+<div class="profile-box">
+
+<img class="character-img"
+src="yellow-remenent.png">
+
+
+<div>
+
+<h2>remenent</h2>
+
+<div class="role">
+AntiHero
+</div>
+
+<p>
+A heavy map-control player who doesnt like anyone who tries to take over or be most powerful.
+</p>
+
+<ul>
+<li>Base-building expert</li>
+<li>Coordinate control specialist</li>
+<li>Skilled fighter</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+  
+</div>
+
+
+
+
+
+
+
+
+<div id="ninja" class="profile">
+
+<div class="profile-box">
+
+<img class="character-img"
+src="red-ninja.png">
+
+
+<div>
+
+<h2>ninja</h2>
+
+<div class="role">
+Sudden Ambush & Precision Speed
+</div>
+
+<p>
+A PVPer and xriotrio's primary rival. Ninja specializes in tracking targets and striking vulnerable players with extreme precision.
+</p>
+
+<ul>
+<li>Fast assault specialist</li>
+<li>Primary rival of xriotrio</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+</section>
+
+
+</main>
+
+
+
+
+
+
+<script>
+
+
+function openTab(id){
+
+
+document.querySelectorAll(".profile")
+.forEach(x=>x.classList.remove("active"));
+
+
+document.querySelectorAll("button")
+.forEach(x=>x.classList.remove("active"));
+
+
+document.getElementById(id)
+.classList.add("active");
+
+
+event.target.classList.add("active");
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>
